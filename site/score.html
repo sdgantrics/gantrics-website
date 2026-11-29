@@ -44,6 +44,15 @@
     <span class="eyebrow on-dark">The Trailer · Field Read</span>
     <h1>What would the jobsite trailer think of your copy?</h1>
     <p class="lede">Paste a headline or a short paragraph. The Trailer gives you a gut reaction first, then a fuller read if you want it.</p>
+    <div id="not-copy" hidden>
+      <div class="gut">
+        <p class="score-kicker">Gut reaction</p>
+        <div class="statement">
+          <p id="not-copy-gut"></p>
+        </div>
+      </div>
+      <p class="not-copy-note">That doesn't read like marketing copy. Paste a homepage line, a pitch, or a LinkedIn post.</p>
+    </div>
     <form id="paste-form">
       <label class="field-label" for="copy">Your copy</label>
       <textarea id="copy" name="copy" rows="6" maxlength="1500" aria-describedby="paste-hint" placeholder="Acme Field Cloud is an AI-powered platform that seamlessly unlocks a single source of truth."></textarea>
@@ -135,17 +144,17 @@
       <form class="form" id="gate-form" novalidate>
         <div class="field">
           <label for="email">Work email</label>
-          <input id="email" name="email" type="email" autocomplete="email" placeholder="you@company.com" aria-describedby="email-error">
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="you@company.com" aria-describedby="email-error" required>
           <p class="field-error" id="email-error" hidden></p>
         </div>
         <div class="field">
           <label for="role">Role</label>
-          <input id="role" name="role" type="text" autocomplete="organization-title" placeholder="Marketing, product, founder…" aria-describedby="role-error">
+          <input id="role" name="role" type="text" autocomplete="organization-title" placeholder="Marketing, product, founder…" aria-describedby="role-error" required>
           <p class="field-error" id="role-error" hidden></p>
         </div>
         <div class="field">
           <label for="company">Company</label>
-          <input id="company" name="company" type="text" autocomplete="organization" placeholder="Your company" aria-describedby="company-error">
+          <input id="company" name="company" type="text" autocomplete="organization" placeholder="Your company" aria-describedby="company-error" required>
           <p class="field-error" id="company-error" hidden></p>
         </div>
         <div>

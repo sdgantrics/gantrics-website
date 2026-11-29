@@ -75,13 +75,37 @@ function readBody(req) {
   });
 }
 
+var notCopy = {
+  id: 'fr_mock_not_copy',
+  teaser: {
+    gut: 'This reads like a note to the crew, not a pitch.',
+    score: null,
+    verdict: null,
+    eye_roll: null
+  }
+};
+
+var noEye = {
+  id: 'fr_mock_no_eye',
+  teaser: {
+    gut: 'The line is plain enough. Nothing in it earns an eye roll.',
+    score: 3,
+    verdict: 'Close enough',
+    eye_roll: null
+  }
+};
+
 function teaserStatus(copy) {
   var text = copy || '';
+  if (text.indexOf('NOT_COPY') !== -1) return [200, notCopy];
+  if (text.indexOf('NO_EYE') !== -1) return [200, noEye];
   if (text.indexOf('TOO_SHORT') !== -1) return [422, { error: 'too_short' }];
   if (text.indexOf('TOO_LONG') !== -1) return [413, { error: 'too_long' }];
   if (text.indexOf('INVALID_INPUT') !== -1) return [422, { error: 'invalid_input' }];
   if (text.indexOf('RATE') !== -1) return [429, { error: 'rate_limited' }];
   if (text.indexOf('DAILY') !== -1) return [503, { error: 'daily_cap' }];
+  if (text.indexOf('PAUSED') !== -1) return [503, { error: 'paused' }];
+  if (text.indexOf('UNAVAILABLE') !== -1) return [503, { error: 'unavailable' }];
   if (text.indexOf('UPSTREAM') !== -1) return [502, { error: 'upstream_failed' }];
   if (text.indexOf('BUSY') !== -1) return [503, { error: 'busy' }];
   return [200, teaser];
@@ -117,8 +141,11 @@ var server = http.createServer(function (req, res) {
     if (req.method === 'POST' && /^\/api\/public\/field-read\/[^/]+\/unlock$/.test(path)) {
       var email = parsed.body.email || '';
       if (email === 'reject@company.com') return send(res, 422, { error: 'invalid_email' });
+      if (email === 'missing@company.com') return send(res, 422, { error: 'invalid_input' });
       if (email === 'expired@company.com') return send(res, 404, { error: 'not_found_or_expired' });
       if (email === 'busy@company.com') return send(res, 503, { error: 'busy' });
+      if (email === 'paused@company.com') return send(res, 503, { error: 'paused' });
+      if (email === 'down@company.com') return send(res, 503, { error: 'unavailable' });
       return send(res, 200, unlocked);
     }
     send(res, 404, { error: 'not_found_or_expired' });

@@ -67,6 +67,16 @@ button.btn:disabled { opacity: 0.55; cursor: default; }
   max-width: none;
 }
 .score-hero .hint.is-error { color: var(--yellow); }
+.not-copy { margin-top: 8px; }
+.score-hero .not-copy .gut { margin-top: 8px; }
+.score-hero .not-copy .score-kicker { color: var(--yellow); }
+.not-copy-note {
+  font-size: 17px;
+  line-height: 1.5;
+  color: rgba(255,255,255,0.88);
+  max-width: 52ch;
+  margin: 16px 0 8px;
+}
 .score-hero .expired {
   font-family: var(--mono);
   font-size: 13px;

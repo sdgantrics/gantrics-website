@@ -1,7 +1,7 @@
 'use strict';
 
-const API_BASE = 'https://votf.constructionconversations.com';
-// Temporary fallback until that domain's certificate is issued: https://voice-of-the-field-production.up.railway.app
+const API_BASE = 'https://voice-of-the-field-production.up.railway.app';
+// Switch to https://votf.constructionconversations.com once that domain serves HTTPS.
 
 var PASTE_HINT = 'A headline or short paragraph is plenty.';
 var MIN_COPY = 40;
@@ -148,16 +148,27 @@ function fillEye(block, phrase, note) {
   if (note) p.appendChild(document.createTextNode(' ' + note));
 }
 
+function scoreIsNull(data) {
+  return !data || data.score === null || typeof data.score === 'undefined';
+}
+
 function renderScoreHead(prefix, data) {
   fillHats(byId(prefix + '-hats'), data.score);
-  byId(prefix + '-verdict').textContent = data.verdict;
+  byId(prefix + '-verdict').textContent = data.verdict || '';
   byId(prefix + '-meta').textContent = scoreLine(data.score);
 }
 
 function renderTeaser() {
   renderScoreHead('teaser', teaser);
-  byId('teaser-gut').textContent = teaser.gut;
+  byId('teaser-gut').textContent = teaser.gut || '';
   fillEye(byId('teaser-eye'), teaser.eye_roll, null);
+}
+
+function showNotCopy(data) {
+  byId('not-copy-gut').textContent = (data && data.gut) || '';
+  byId('not-copy').hidden = false;
+  clearStoredRead();
+  show('paste');
 }
 
 function renderGate() {
@@ -452,6 +463,13 @@ function handleFailure(err) {
     show('gate');
     return;
   }
+  if (code === 'invalid_input' && lastAction === 'unlock') {
+    setFieldError('email', 'Work email is required.');
+    setFieldError('role', 'Role is required.');
+    setFieldError('company', 'Company is required.');
+    show('gate');
+    return;
+  }
   if (code === 'not_found_or_expired') {
     clearStoredRead();
     setPasteHint(PASTE_HINT, false);
@@ -459,6 +477,7 @@ function handleFailure(err) {
     show('paste');
     return;
   }
+  /* busy, paused, unavailable, daily_cap, and every other error. */
   show('busy');
 }
 
@@ -472,8 +491,14 @@ function runTeaser(copy) {
     teaser = data.teaser;
     byId('paste-expired').hidden = true;
     setPasteHint(PASTE_HINT, false);
-    renderTeaser();
     track('Score Teaser');
+    if (scoreIsNull(teaser)) {
+      showNotCopy(teaser);
+      finishRequest();
+      return;
+    }
+    byId('not-copy').hidden = true;
+    renderTeaser();
     show('teaser');
     persist('teaser');
     finishRequest();
@@ -566,7 +591,7 @@ byId('busy-retry').addEventListener('click', function () {
 (function restoreRead() {
   var saved = null;
   try { saved = JSON.parse(sessionStorage.getItem(STORE_KEY) || 'null'); } catch (err) { saved = null; }
-  if (!saved || !saved.id || !saved.teaser) return;
+  if (!saved || !saved.id || !saved.teaser || scoreIsNull(saved.teaser)) return;
   readId = saved.id;
   teaser = saved.teaser;
   if (saved.view === 'gate') {
