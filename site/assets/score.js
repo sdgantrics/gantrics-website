@@ -478,6 +478,11 @@ function handleFailure(err) {
     return;
   }
   /* busy, paused, unavailable, daily_cap, and every other error. */
+  var dailyCap = code === 'daily_cap';
+  byId('state-busy').querySelector('.lede').textContent = dailyCap
+    ? "Today's free reads are used up. Come back tomorrow."
+    : 'Try again in a few minutes.';
+  byId('busy-retry').hidden = dailyCap;
   show('busy');
 }
 
