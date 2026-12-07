@@ -58,7 +58,7 @@
     <p id="fm-thanks" class="thanks" hidden>Thanks. We have your sign-up.</p>
 
     <!-- data-endpoint: POST URL for this form. Empty keeps sign-up closed. -->
-    <form id="fm-signup" data-endpoint="" method="post" action="">
+    <form id="fm-signup" class="fm-form" data-endpoint="" method="post" action="">
       <div class="card signup-card">
         <div class="hp" aria-hidden="true">
           <label for="website">Website</label>
@@ -74,23 +74,23 @@
           <input id="last_name" name="last_name" type="text" autocomplete="family-name">
         </div>
         <div class="field">
-          <label class="lbl" for="email">Email (required)</label>
-          <input id="email" name="email" type="email" autocomplete="email" required>
+          <label class="lbl" for="mobile">Mobile number <span class="req">Required</span></label>
+          <input id="mobile" name="mobile" type="tel" autocomplete="tel" required>
+        </div>
+        <div class="field">
+          <label class="lbl" for="email">Email (optional)</label>
+          <input id="email" name="email" type="email" autocomplete="email">
         </div>
         <div class="field">
           <label class="lbl" for="company">Company (optional)</label>
           <input id="company" name="company" type="text" autocomplete="organization">
-        </div>
-        <div class="field">
-          <label class="lbl" for="mobile">Mobile number (for texts, optional)</label>
-          <input id="mobile" name="mobile" type="tel" autocomplete="tel">
         </div>
 
         <label class="check" for="sms_consent">
           <input id="sms_consent" name="sms_consent" type="checkbox" value="yes">
           <span>Text me weekly Field Memory check-ins from Gantrics.</span>
         </label>
-        <p class="disclosure">By checking this box, you agree to receive recurring text messages from Field Memory by Gantrics (Gantrics, LLC) at the mobile number provided: a weekly check-in question, 1–2 follow-up questions, and a link to your timeline. Up to 5 msgs/week. Msg &amp; data rates may apply. Reply HELP for help. Reply STOP to opt out at any time. Consent is not a condition of using Field Memory; if you leave this unchecked, we'll send your check-ins by email. Your mobile number and opt-in data will not be shared with or sold to third parties for marketing. See our <a href="/field-memory/privacy">Privacy Policy</a> and <a href="/field-memory/terms">Terms</a>.</p>
+        <p class="disclosure">By checking this box, you agree to receive recurring text messages from Field Memory by Gantrics (Gantrics, LLC) at the mobile number provided: a weekly check-in question, 1–2 follow-up questions, and a link to your timeline. Up to 5 msgs/week. Msg &amp; data rates may apply. Reply HELP for help. Reply STOP to opt out at any time. Consent is not required to use Field Memory. Your mobile number and opt-in data will not be shared with or sold to third parties for marketing. See our <a href="/field-memory/privacy">Privacy Policy</a> and <a href="/field-memory/terms">Terms</a>.</p>
 
         <p id="fm-error" class="form-error" hidden>That didn't send. Try again, or use the JOIN line below.</p>
         <button class="btn primary" type="submit" disabled>Sign up</button>
