@@ -52,7 +52,8 @@ p.lede { font-size: 21px; line-height: 1.5; color: var(--navy-90); }
 
 /* Hero */
 .hero { background: var(--navy); color: var(--white); padding: 120px 0 104px; border-bottom: 8px solid var(--yellow); }
-.hero h1 { color: var(--white); max-width: 16ch; }
+.hero h1 { color: var(--white); max-width: min(16ch, 100%); }
+.hero h1.tagline { max-width: min(18em, 100%); font-size: clamp(26px, 3.6vw, 46px); line-height: 1.18; font-weight: 600; }
 .hero h1 .accent { color: var(--yellow); }
 .hero p.lede { color: rgba(255,255,255,0.85); font-size: 22px; max-width: 56ch; margin-top: 24px; }
 .hero .field-read-line { color: rgba(255,255,255,0.85); font-size: 17px; max-width: 48ch; margin: 20px 0 0; }
@@ -60,6 +61,14 @@ p.lede { font-size: 21px; line-height: 1.5; color: var(--navy-90); }
 .hero .field-read-line a:hover { color: var(--white); border-bottom-color: var(--white); }
 .hero .meta { display: flex; gap: 12px 32px; flex-wrap: wrap; font-family: var(--mono); font-size: 13px; color: var(--yellow); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 40px; }
 .hero .meta span::before { content: "// "; opacity: 0.6; }
+
+/* What / why */
+.split { display: grid; grid-template-columns: 1fr 1fr; align-items: start; }
+.split > div { padding: 8px 48px 8px 0; }
+.split > div + div { border-left: 1px solid var(--rule); padding: 8px 0 8px 48px; }
+.split-label { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--navy); margin-bottom: 16px; }
+.split h2 { margin-bottom: 0; }
+.split p:last-child { margin-bottom: 0; }
 
 /* Dark section */
 .dark { background: var(--navy); color: var(--white); }
@@ -182,6 +191,9 @@ footer a:hover { color: var(--yellow); }
   .nav-toggle { display: block; }
   .row { grid-template-columns: 1fr; gap: 8px; }
   .compare { grid-template-columns: 1fr; }
+  .split { grid-template-columns: 1fr; }
+  .split > div { padding: 0; }
+  .split > div + div { border-left: none; border-top: 1px solid var(--rule); padding: 32px 0 0; margin-top: 32px; }
   .about { grid-template-columns: 1fr; gap: 32px; }
   .grid.two { grid-template-columns: 1fr; }
   .about img { max-width: 320px; }
