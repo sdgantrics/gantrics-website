@@ -52,6 +52,12 @@ p.lede { font-size: 21px; line-height: 1.5; color: var(--navy-90); }
 
 /* Hero */
 .hero { background: var(--navy); color: var(--white); padding: 120px 0 104px; border-bottom: 8px solid var(--yellow); }
+.hero.home {
+  background-image: linear-gradient(rgba(33, 44, 74, 0.86), rgba(33, 44, 74, 0.86)), url("stephen.jpg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center 18%;
+}
 .hero h1 { color: var(--white); max-width: min(16ch, 100%); }
 .hero.home h1 { max-width: min(13.6em, 100%); font-size: clamp(26px, 4.4vw, 60px); line-height: 1.14; text-wrap: balance; overflow-wrap: break-word; }
 .hero h1 .accent { color: var(--yellow); }
