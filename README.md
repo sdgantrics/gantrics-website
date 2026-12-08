@@ -2,18 +2,21 @@
 
 Static site for gantrics.com. No build step. GitHub Pages publishes `site/` on every push to `main`.
 
-- `site/index.html` home: audience, lineup, sponsorship, about, CTA. The lineup on the page is Construction Conversations, Construction Briefs, and Reviewed as Noted.
+- `site/index.html` home, for contech marketers and founders: hero, what Gantrics is and why it matters, proof from the field, sponsor and advisory paths, a short bio, and a closing call to action. Construction Conversations is the podcast. Construction Briefs is the newsletter.
+- `site/sponsor.html` sponsorship. Adjacency, not advertising. Spotlight, Featured, and Story Partner, with the live tier wording and prices.
 - `site/advisory.html` Story Partner, plus advisory on its own.
 - `site/score.html` Field Read. The live path is `/score`. Styles and behavior are `site/assets/score.css` and `site/assets/score.js`.
-- `site/assets/site.css` brand system (Deep Navy #212C4A, Signal Yellow #EEE40A, Space Grotesk / Inter / JetBrains Mono).
+- `site/assets/site.css` brand system (Deep Navy #212C4A, Signal Yellow #EEE40A, paper #FAFAF7, ink #0E1322, Space Grotesk / Inter / JetBrains Mono).
 - Logos and the favicon are in `site/assets/`.
 
 `score.js` posts to the Field Read API on Railway. Tests must use `tests/field-read-mock-server.js` and must not call production.
 
 Every page loads Plausible.
 
-Preview with `python3 -m http.server 8742 --directory site`. That server does not map extensionless paths, so locally open `/score.html` and `/advisory.html`. GitHub Pages serves `/score` and `/advisory`.
+The nav and footer are the same blocks on `index.html`, `advisory.html`, `score.html`, and `sponsor.html`. `python3 scripts/check-shared.py` fails if they differ. `.github/workflows/check-shared.yml` runs that check.
+
+Preview with `python3 -m http.server 8742 --directory site`. That server does not map extensionless paths, so locally open `/score.html`, `/advisory.html`, and `/sponsor.html`. GitHub Pages serves `/score` and `/advisory`.
 
 `.github/workflows/deploy.yml` is two jobs. `build` uploads `site/`. `deploy` is a second job because `actions/deploy-pages` lists artifacts as soon as it starts, and that list is often still empty in the same job as the upload (`actions/deploy-pages#451`).
 
-Content rules: no total follower counts. The audience lines in the home page stat block are the approved claims; leave those numbers and sentences as they are. Spotlight and Featured show a price. Story Partner is a from price. Sponsor renewals stay anonymized. No em dashes. No buzzwords.
+Content rules: no audience stats on the site. No total follower counts. No em dashes. No buzzwords. Spotlight and Featured show a price. Story Partner is a from price. Sponsor renewals stay anonymized.
