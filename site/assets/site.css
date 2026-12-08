@@ -53,9 +53,10 @@ p.lede { font-size: 21px; line-height: 1.5; color: var(--navy-90); }
 /* Hero */
 .hero { background: var(--navy); color: var(--white); padding: 120px 0 104px; border-bottom: 8px solid var(--yellow); }
 .hero h1 { color: var(--white); max-width: min(16ch, 100%); }
-.hero h1.tagline { max-width: min(18em, 100%); font-size: clamp(26px, 3.6vw, 46px); line-height: 1.18; font-weight: 600; }
+.hero.home h1 { max-width: min(13.6em, 100%); font-size: clamp(26px, 4.4vw, 60px); line-height: 1.14; text-wrap: balance; overflow-wrap: break-word; }
 .hero h1 .accent { color: var(--yellow); }
 .hero p.lede { color: rgba(255,255,255,0.85); font-size: 22px; max-width: 56ch; margin-top: 24px; }
+.hero.home p.lede { font-size: clamp(18px, 2.2vw, 22px); }
 .hero .field-read-line { color: rgba(255,255,255,0.85); font-size: 17px; max-width: 48ch; margin: 20px 0 0; }
 .hero .field-read-line a { color: var(--yellow); text-decoration: none; border-bottom: 2px solid var(--yellow); }
 .hero .field-read-line a:hover { color: var(--white); border-bottom-color: var(--white); }
@@ -63,6 +64,7 @@ p.lede { font-size: 21px; line-height: 1.5; color: var(--navy-90); }
 .hero .meta span::before { content: "// "; opacity: 0.6; }
 
 /* What / why */
+.company-line { margin-bottom: 48px; }
 .split { display: grid; grid-template-columns: 1fr 1fr; align-items: start; }
 .split > div { padding: 8px 48px 8px 0; }
 .split > div + div { border-left: 1px solid var(--rule); padding: 8px 0 8px 48px; }
@@ -182,6 +184,9 @@ footer ul { list-style: none; display: flex; gap: 24px; flex-wrap: wrap; font-fa
 footer a { color: rgba(255,255,255,0.8); text-decoration: none; }
 footer a:hover { color: var(--yellow); }
 
+@media (max-width: 520px) {
+  .hero.home .container { padding-left: 20px; padding-right: 20px; }
+}
 @media (max-width: 860px) {
   section { padding: 72px 0; }
   .hero { padding: 88px 0 72px; }
