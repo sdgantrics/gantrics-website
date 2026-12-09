@@ -64,7 +64,7 @@ p.lede { font-size: 21px; line-height: 1.5; color: var(--navy-90); }
 .hero .meta span::before { content: "// "; opacity: 0.6; }
 
 /* What / why */
-.company-line { margin-bottom: 16px; max-width: 44em; font-size: clamp(18px, 1.7vw, 22px); line-height: 1.45; color: var(--navy-90); }
+.company-line { margin-bottom: 32px; max-width: 44em; font-size: clamp(18px, 1.7vw, 22px); line-height: 1.45; color: var(--navy-90); }
 .split { display: grid; grid-template-columns: 1fr 1fr; align-items: start; }
 .split > div { padding: 8px 48px 8px 0; }
 .split > div + div { border-left: 1px solid var(--rule); padding: 8px 0 8px 48px; }
@@ -74,6 +74,9 @@ p.lede { font-size: 21px; line-height: 1.5; color: var(--navy-90); }
 .split.intro { grid-template-rows: auto auto; }
 .split.intro > div { display: grid; grid-template-rows: subgrid; grid-row: span 2; padding-top: 0; }
 .split.intro h2 { max-width: 16em; margin: 0; font-size: clamp(22px, 2.4vw, 32px); line-height: 1.22; text-wrap: balance; }
+@media (max-width: 600px) {
+  .split.intro .lede { font-size: 18px; }
+}
 
 /* Dark section */
 .dark { background: var(--navy); color: var(--white); }
