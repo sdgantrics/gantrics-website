@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field Memory text check-ins | Gantrics</title>
+<meta name="description" content="Field Memory by Gantrics is a weekly 60-second check-in for construction project teams (superintendents, project managers, project engineers and project executives). Request an invite from Gantrics, LLC.">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/field-memory.css">
+<meta property="og:title" content="Field Memory text check-ins | Gantrics">
+<meta property="og:description" content="Field Memory by Gantrics is a weekly 60-second check-in for construction project teams (superintendents, project managers, project engineers and project executives).">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gantrics.com/field-memory/sms">
+<meta property="og:image" content="https://gantrics.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Privacy-friendly analytics by Plausible -->
+<script async src="https://plausible.io/js/pa-N0Lt_7EKjp6V7qd20DBtb.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="container">
+    <a class="logo" href="/" aria-label="Gantrics home"><img src="/assets/logo-white.svg" alt="Gantrics"></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" onclick="var u=document.getElementById('nav-links');u.classList.toggle('open');this.setAttribute('aria-expanded',u.classList.contains('open'))">Menu</button>
+    <ul id="nav-links">
+      <li><a href="/#audience">Audience</a></li>
+      <li><a href="/#shows">Lineup</a></li>
+      <li><a href="/#sponsor">Sponsor</a></li>
+      <li><a href="/#about">About</a></li>
+      <li><a href="/advisory.html">Advisory</a></li>
+      <li><a href="/score">Field Read</a></li>
+      <li><a class="cta" href="https://calendly.com/sdpoppe/30min">Book a call</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero compact">
+  <div class="container">
+    <span class="eyebrow on-dark">Invite-only</span>
+    <h1>Text check-ins</h1>
+    <p class="invite-note">Field Memory is invite-only right now. Request an invite and we'll be in touch if a spot opens.</p>
+    <p class="lede">Field Memory by Gantrics is a weekly 60-second check-in for construction project teams (superintendents, project managers, project engineers and project executives). Each week we ask one question about your jobsite week. You answer by text or voice memo, and Field Memory turns your answers into a career timeline, milestones, a stat card and a year in wins.</p>
+  </div>
+</header>
+
+<section>
+  <div class="container">
+    <h2>Request an invite</h2>
+    <p id="fm-thanks" class="thanks" hidden>Thanks. We have your sign-up.</p>
+
+    <!-- data-endpoint: POST URL for this form. Empty keeps sign-up closed. -->
+    <form id="fm-signup" class="fm-form" data-endpoint="" method="post" action="">
+      <div class="card signup-card">
+        <div class="hp" aria-hidden="true">
+          <label for="website">Website</label>
+          <input type="text" name="website" id="website" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="first_name">First name</label>
+          <input id="first_name" name="first_name" type="text" autocomplete="given-name">
+        </div>
+        <div class="field">
+          <label class="lbl" for="last_name">Last name</label>
+          <input id="last_name" name="last_name" type="text" autocomplete="family-name">
+        </div>
+        <div class="field">
+          <label class="lbl" for="mobile">Mobile number <span class="req">Required</span></label>
+          <input id="mobile" name="mobile" type="tel" autocomplete="tel" required>
+        </div>
+        <div class="field">
+          <label class="lbl" for="email">Email (optional)</label>
+          <input id="email" name="email" type="email" autocomplete="email">
+        </div>
+        <div class="field">
+          <label class="lbl" for="company">Company (optional)</label>
+          <input id="company" name="company" type="text" autocomplete="organization">
+        </div>
+
+        <label class="check" for="sms_consent">
+          <input id="sms_consent" name="sms_consent" type="checkbox" value="yes">
+          <span>Text me weekly Field Memory check-ins from Gantrics.</span>
+        </label>
+        <p class="disclosure">By checking this box, you agree to receive recurring text messages from Field Memory by Gantrics (Gantrics, LLC) at the mobile number provided: a weekly check-in question, 1–2 follow-up questions, and a link to your timeline. Up to 5 msgs/week. Msg &amp; data rates may apply. Reply HELP for help. Reply STOP to opt out at any time. Consent is not required to use Field Memory. Your mobile number and opt-in data will not be shared with or sold to third parties for marketing. See our <a href="/field-memory/privacy">Privacy Policy</a> and <a href="/field-memory/terms">Terms</a>.</p>
+
+        <p id="fm-error" class="form-error" hidden>That didn't send. Try again, or use the JOIN line below.</p>
+        <button class="btn primary" type="submit" disabled>Request an invite</button>
+        <p id="fm-closed" class="closed-note">Invite requests open soon. To join now, text JOIN to <span class="placeholder">[(XXX) XXX-XXXX]</span>.</p>
+      </div>
+    </form>
+
+    <p class="keyword">Prefer to sign up by text? Text JOIN to <span class="placeholder">[(XXX) XXX-XXXX]</span> to get Field Memory by Gantrics weekly check-ins. Up to 5 msgs/week. Msg &amp; data rates may apply. Reply HELP for help, STOP to opt out.</p>
+
+    <ul class="fm-links">
+      <li><a href="/field-memory/">Field Memory</a></li>
+      <li><a href="/field-memory/privacy">Privacy</a></li>
+      <li><a href="/field-memory/terms">Terms</a></li>
+    </ul>
+    <p class="fm-contact">Questions? Email <a href="mailto:brett@mail.gantrics.com">brett@mail.gantrics.com</a> or text HELP to <span class="placeholder">[(XXX) XXX-XXXX]</span>. Gantrics, LLC, <span class="placeholder">[business mailing address]</span>.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div>
+      <img src="/assets/logo-white.svg" alt="Gantrics">
+      <div>© 2026 Gantrics, LLC · A construction media company</div>
+    </div>
+    <ul>
+      <li><a href="https://constructionconversations.com">Construction Conversations</a></li>
+      <li><a href="https://constructionbriefs.substack.com">Construction Briefs</a></li>
+      <li><a href="https://www.youtube.com/@constructionconversations">YouTube</a></li>
+      <li><a href="https://www.linkedin.com/company/gantrics-consulting/">LinkedIn</a></li>
+      <li><a href="/">Home</a></li>
+      <li><a href="/advisory.html">Advisory</a></li>
+      <li><a href="/field-memory/">Field Memory</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var form = document.getElementById('fm-signup');
+  if (!form) return;
+  var button = form.querySelector('[type="submit"]');
+  var closed = document.getElementById('fm-closed');
+  var thanks = document.getElementById('fm-thanks');
+  var error = document.getElementById('fm-error');
+
+  function endpoint() {
+    return (form.getAttribute('data-endpoint') || '').trim();
+  }
+
+  function sync() {
+    var open = endpoint().length > 0;
+    button.disabled = !open;
+    if (closed) closed.hidden = open;
+  }
+
+  function field(name) {
+    var el = form.elements[name];
+    if (!el) return '';
+    return typeof el.value === 'string' ? el.value.trim() : '';
+  }
+
+  sync();
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    var url = endpoint();
+    if (!url) return;
+    if (typeof form.checkValidity === 'function' && !form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+    if (error) error.hidden = true;
+    var payload = {
+      first_name: field('first_name'),
+      last_name: field('last_name'),
+      email: field('email'),
+      mobile: field('mobile'),
+      company: field('company'),
+      sms_consent: !!(form.elements.sms_consent && form.elements.sms_consent.checked),
+      consent_text_version: '2026-12',
+      page_url: window.location.href,
+      website: form.elements.website ? form.elements.website.value : ''
+    };
+    button.disabled = true;
+    fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(function (res) {
+      if (!res.ok) throw new Error(String(res.status));
+      form.hidden = true;
+      if (thanks) thanks.hidden = false;
+      if (closed) closed.hidden = true;
+    }).catch(function () {
+      sync();
+      if (error) error.hidden = false;
+    });
+  });
+})();
+</script>
+</body>
+</html>
