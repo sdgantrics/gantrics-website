@@ -328,6 +328,139 @@ h2 {
 
 .excerpt { margin: 0; }
 
+.split {
+  display: grid;
+  gap: 18px;
+  align-items: start;
+  min-width: 0;
+}
+
+.compare {
+  display: grid;
+  gap: 14px;
+}
+
+.panel-label {
+  margin: 0 0 8px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--navy-70);
+}
+
+.thin-line {
+  margin: 0;
+  color: var(--navy);
+  font-family: var(--display);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.happened {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.happened li {
+  margin: 0 0 8px;
+  padding-left: 10px;
+  border-left: 3px solid var(--rule);
+  color: var(--navy-70);
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.happened li:last-child { margin-bottom: 0; }
+
+.why .flag,
+.what .flag,
+.why p.panel-label,
+.why p.thin-line,
+.what .bubble p {
+  max-width: none;
+}
+
+.why .flag,
+.what .flag { margin: 0 0 10px; }
+
+.why p.panel-label { margin: 0 0 8px; }
+.why p.thin-line { margin: 0; }
+
+.phone {
+  width: min(100%, 300px);
+  background: var(--paper);
+  border: 8px solid var(--navy);
+  border-radius: 32px;
+  padding: 12px 12px 16px;
+}
+
+.phone-speaker {
+  width: 72px;
+  height: 8px;
+  margin: 2px auto 14px;
+  background: var(--navy);
+  border-radius: 8px;
+}
+
+.thread {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bubble { padding: 12px 14px; max-width: 34ch; }
+
+.bubble p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.bubble.them {
+  align-self: flex-start;
+  background: var(--white);
+  border: 1px solid var(--rule);
+}
+
+.bubble.you {
+  align-self: flex-end;
+  background: var(--navy);
+}
+
+.bubble.you p { color: var(--white); }
+
+.who {
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.bubble.them .who { color: var(--navy-70); }
+.bubble.you .who { color: var(--yellow); }
+
+.lesson p {
+  margin: 0 0 12px;
+}
+
+.lesson p:last-child { margin-bottom: 0; }
+
+.resume-did {
+  display: block;
+  margin-top: 6px;
+  color: var(--ink);
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
 .deck {
   display: grid;
   gap: 10px;
@@ -589,6 +722,8 @@ footer p {
   section { padding: 56px 0; }
   h2 { font-size: 36px; margin-bottom: 20px; }
   .steps { grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+  .split { grid-template-columns: 1.05fr 0.95fr; gap: 32px; }
+  .compare { grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
   .gets { grid-template-columns: 1fr 1fr; gap: 16px; align-items: stretch; }
   .wide { grid-column: 1 / -1; }
   .deck { grid-template-columns: 1fr 1fr; }
@@ -622,19 +757,64 @@ footer p {
 
 <main>
   <section class="why" aria-labelledby="why-title">
-    <div class="wrap narrow">
-      <h2 id="why-title">Why it gets lost</h2>
-      <p>Jobs move so fast that you often can't say much about a project beyond the name and one or two highlights.</p>
-      <p>You find that out at review time. You find it out again when you go for the next job, and when you go for the next role. You find it out when you have to teach the next crew, and the detail is still only in your head.</p>
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <h2 id="why-title">Why it gets lost</h2>
+          <p>Jobs move so fast that you often can't say much about a project beyond the name and one or two highlights.</p>
+          <p>You find that out at review time. You find it out again when you go for the next job, and when you go for the next role. You find it out when you have to teach the next crew, and the detail is still only in your head.</p>
+        </div>
+        <article class="card">
+          <p class="flag">Example</p>
+          <div class="compare">
+            <div>
+              <p class="panel-label">What is left</p>
+              <p class="thin-line">County hospital, 2019. Delivered on time.</p>
+            </div>
+            <div>
+              <p class="panel-label">What happened</p>
+              <ul class="happened">
+                <li>The crane swap mid-job.</li>
+                <li>The phasing call that kept the ER open.</li>
+                <li>The inspection the team saved the week before turnover.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 
   <section class="what" aria-labelledby="what-title">
-    <div class="wrap narrow">
-      <h2 id="what-title">What it is</h2>
-      <p>Field Memory is a private, personal app. It lives with you.</p>
-      <p>A weekly check-in, by text or on the web, captures your best stories and the metrics you track. Over time it builds your record and your timeline.</p>
-      <p class="statement">Private by default. Your record stays yours. Nothing is shared unless you say so.</p>
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <h2 id="what-title">What it is</h2>
+          <p>Field Memory is a private, personal app. It lives with you.</p>
+          <p>A weekly check-in, by text or on the web, captures your best stories and the metrics you track. Over time it builds your record and your timeline.</p>
+          <p class="statement">Private by default. Your record stays yours. Nothing is shared unless you say so.</p>
+        </div>
+        <article class="card">
+          <p class="flag">Example</p>
+          <div class="phone" aria-label="Example text check-in">
+            <div class="phone-speaker" aria-hidden="true"></div>
+            <div class="thread">
+              <div class="bubble them">
+                <span class="who">Field Memory</span>
+                <p>What was the hardest call you made on the job this week?</p>
+              </div>
+              <div class="bubble you">
+                <span class="who">You</span>
+                <p>Swapped the tower crane for a mobile so the ambulance loop stayed open.</p>
+              </div>
+              <div class="bubble them">
+                <span class="who">Field Memory</span>
+                <p>What did you give up to make that call?</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -668,35 +848,35 @@ footer p {
         <article class="card wide">
           <p class="flag">Example</p>
           <h3>Career stat card</h3>
-          <p class="note">Thousand square feet turned over. Example figures, not a real record.</p>
+          <p class="note">Square feet turned over. Example figures, not a real record.</p>
           <div class="chart">
             <div class="col">
-              <span class="val">50</span>
+              <span class="val">50K</span>
               <div class="track"><span class="grow g31"></span></div>
               <span class="yr">2016</span>
             </div>
             <div class="col">
-              <span class="val">30</span>
+              <span class="val">30K</span>
               <div class="track"><span class="grow g19"></span></div>
               <span class="yr">2018</span>
             </div>
             <div class="col">
-              <span class="val">70</span>
+              <span class="val">70K</span>
               <div class="track"><span class="grow g44"></span></div>
               <span class="yr">2020</span>
             </div>
             <div class="col">
-              <span class="val">120</span>
+              <span class="val">120K</span>
               <div class="track"><span class="grow g75"></span></div>
               <span class="yr">2021</span>
             </div>
             <div class="col">
-              <span class="val">160</span>
+              <span class="val">160K</span>
               <div class="track"><span class="grow g100 peak"></span></div>
               <span class="yr">2023</span>
             </div>
             <div class="col">
-              <span class="val">90</span>
+              <span class="val">90K</span>
               <div class="track"><span class="grow g56"></span></div>
               <span class="yr">2024</span>
             </div>
@@ -714,27 +894,31 @@ footer p {
           <p class="note">A section built from the projects in the record.</p>
           <ul class="resume">
             <li>
-              <span class="resume-job">County hospital, 2021</span>
-              Turned four floors of the patient tower over before the move-in week.
+              <span class="resume-job">County hospital, 2021. 180,000 sq ft patient tower, 6 floors, 2 operating suites, built next to an occupied ER. 26 months.</span>
+              <span class="resume-did">Managed the mechanical and electrical contracts and the turnover schedule.</span>
             </li>
             <li>
-              <span class="resume-job">Michigan data center, 2023</span>
-              Held the electrical rooms ahead of the gear, and poured the slabs in lifts the crane could feed.
+              <span class="resume-job">Michigan data center, 2023. 240,000 sq ft, 2 data halls, an on-site substation, built on a greenfield pad. 22 months.</span>
+              <span class="resume-did">Ran the electrical rooms and resequenced turnover when the switchgear slipped 10 weeks.</span>
             </li>
             <li>
-              <span class="resume-job">Maple grade school, 2016</span>
-              Poured the gym deck on a Saturday so class stayed in session on Monday.
+              <span class="resume-job">Maple grade school, 2016. 80,000 sq ft addition, a gym and a classroom wing, built against an occupied school. 14 months.</span>
+              <span class="resume-did">Phased the addition so class stayed in session, and turned the gym over for the fall term.</span>
             </li>
           </ul>
         </article>
 
         <article class="card">
           <p class="flag">Example</p>
-          <h3>Project story</h3>
-          <p class="note">A job from years back, still in the record.</p>
-          <p class="year">2016</p>
-          <p class="job">Maple grade school</p>
-          <p class="excerpt">The addition sat against the east wing, and class stayed in the old building. We poured the gym deck on a Saturday so the Monday buses still fit the loop. The principal walked it that afternoon. He wanted the gym lines, not a speech. We had marked them before he arrived.</p>
+          <h3>What I learned</h3>
+          <p class="job">Michigan data center, 2023</p>
+          <div class="lesson">
+            <p>The switchgear for the Michigan data center showed up 10 weeks late. Both halls were dried in. The gear that was supposed to energize them was still on a truck.</p>
+            <p>I weighed three options. Wait and miss turnover. Rent a generator farm and live with the fuel. Or pull temporary power from the utility yard and commission hall two first, because its feed was shorter.</p>
+            <p>We took temporary power. That meant extra gear, a second inspection, and a night crew to land the feeds. The risk was failing that inspection the week of turnover, or cutting the hall over twice when the real switchgear landed.</p>
+            <p>Hall two commissioned first. The owner walked it and signed the punch. When the switchgear arrived we cut hall two over on a weekend and started hall one on Monday. Turnover held.</p>
+            <p>The lesson I carry is plain. Do not let the gear date own the sequence. Draw the temporary path before the building is dried in, and know which hall you can finish without the permanent gear.</p>
+          </div>
         </article>
 
         <article class="card wide">
@@ -745,7 +929,7 @@ footer p {
             <div class="slide dark">
               <p class="slide-kicker">2021</p>
               <h4>County hospital</h4>
-              <p>Patient tower. Four floors turned over before the move-in week.</p>
+              <p>Patient tower beside a live ER.</p>
             </div>
             <div class="slide light">
               <p class="slide-kicker">What I would repeat</p>
@@ -763,14 +947,17 @@ footer p {
           <p class="ask">Make a playbook of my experience on the Michigan data center so I can use it on the next one.</p>
           <pre class="file"><span class="fn">michigan-data-center.txt</span>
 
-Electrical rooms
-Set them before the gear ships. The gear does not wait.
+Switchgear
+It showed up 10 weeks late. Do not wait on the gear to start the halls.
 
-Slab pours
-Pour in lifts the crane can feed. Keep the trucks off the gate.
+Temporary power
+Energize hall two off temporary power so commissioning can start.
+
+The sequence
+Commission the halls in the order the gear allows. Hold the turnover date.
 
 The next one
-Walk the new crew through the rooms with the photos from the job.</pre>
+Draw the temporary path before the building is dried in.</pre>
         </article>
       </div>
     </div>
