@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Field Memory</title>
+<meta name="description" content="Great field work gets forgotten by review time. A short weekly check-in, by text or on the web, that keeps your wins as they happen.">
+<meta property="og:title" content="Field Memory">
+<meta property="og:description" content="Great field work gets forgotten by review time. A short weekly check-in, by text or on the web, that keeps your wins as they happen.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="field-memory.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="mark">Field Memory</p>
+    <h1>Great field work gets forgotten by review time.</h1>
+    <p class="lede">Field Memory is a short weekly check-in, by text or on the web, that keeps your wins as they happen.</p>
+    <a class="jump" href="#try">Leave your name</a>
+  </div>
+</header>
+
+<main>
+  <section class="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <h2 id="how-title">How it works</h2>
+      <ol class="steps">
+        <li>
+          <h3>Weekly check-in</h3>
+          <p>By text or on the web.</p>
+        </li>
+        <li>
+          <h3>Project timeline</h3>
+          <p>It builds your project timeline and milestones.</p>
+        </li>
+        <li>
+          <h3>Review time</h3>
+          <p>You get your year in wins and a career stat card.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="record" aria-labelledby="record-title">
+    <div class="wrap">
+      <h2 id="record-title">The record</h2>
+      <div class="mock-grid">
+        <article class="card">
+          <p class="flag">Example</p>
+          <h3>Timeline</h3>
+          <div class="thread" aria-label="Example text check-in">
+            <div class="bubble them">
+              <span class="who">Field Memory</span>
+              <p>What was the best moment on the job this week?</p>
+            </div>
+            <div class="bubble you">
+              <span class="who">You</span>
+              <p>Poured level 3 deck two days early.</p>
+            </div>
+          </div>
+          <p class="job">Tower job</p>
+          <div class="bar" aria-hidden="true"></div>
+          <p class="mile">Poured level 3 deck two days early.</p>
+        </article>
+
+        <article class="card">
+          <p class="flag">Example</p>
+          <h3>Career stat card</h3>
+          <p class="note">Not a real record.</p>
+          <dl class="stats">
+            <div>
+              <dd>your figure</dd>
+              <dt>Square feet built</dt>
+            </div>
+            <div>
+              <dd>your jobs</dd>
+              <dt>Jobs</dt>
+            </div>
+            <div>
+              <dd>your crew</dd>
+              <dt>Biggest crew</dt>
+            </div>
+            <div>
+              <dd>your wins</dd>
+              <dt>Year in wins</dt>
+            </div>
+          </dl>
+        </article>
+      </div>
+      <p class="statement">Private by default. Your record stays yours. Nothing is shared unless you say so.</p>
+    </div>
+  </section>
+
+  <section class="signup" id="try" aria-labelledby="try-title">
+    <div class="wrap">
+      <div class="signup-lead">
+        <h2 id="try-title">Leave your name</h2>
+        <p class="intro">If you'd use this with your team, say so here.</p>
+      </div>
+      <form id="signup-form" method="post" action="#try" autocomplete="on">
+        <div class="field">
+          <label for="name">Name <span class="req">Required</span></label>
+          <input id="name" name="name" type="text" autocomplete="name" autocapitalize="words" required>
+        </div>
+        <div class="field">
+          <label for="email">Email <span class="req">Required</span></label>
+          <input id="email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" required>
+        </div>
+        <div class="field">
+          <label for="company">Company <span class="req">Required</span></label>
+          <input id="company" name="company" type="text" autocomplete="organization" autocapitalize="words" required>
+        </div>
+        <div class="field">
+          <label for="role">Role <span class="req">Required</span></label>
+          <input id="role" name="role" type="text" autocomplete="organization-title" autocapitalize="words" required>
+        </div>
+        <label class="check">
+          <input type="checkbox" name="q1_commit" value="yes">
+          <span>I'd try this with my team in Q1</span>
+        </label>
+        <div class="field">
+          <label for="worth_it">What would make this worth your time? <span class="opt">Optional</span></label>
+          <textarea id="worth_it" name="worth_it" rows="3" autocomplete="off"></textarea>
+        </div>
+        <p class="trap" aria-hidden="true">
+          <label for="website">Website</label>
+          <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" autocapitalize="off" spellcheck="false">
+        </p>
+        <p id="form-problem" class="problem" hidden>That didn't send. Try it again.</p>
+        <button type="submit">Send</button>
+      </form>
+      <p id="thanks" class="thanks" hidden tabindex="-1" role="status">Got it. Thanks for taking a look.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>From Stephen Poppe / Gantrics</p>
+  </div>
+</footer>
+
+<script>
+const SIGNUP_ENDPOINT = "";
+
+(function () {
+  var form = document.getElementById("signup-form");
+  var thanks = document.getElementById("thanks");
+  var problem = document.getElementById("form-problem");
+  var button = form.querySelector("button");
+
+  function showThanks() {
+    form.hidden = true;
+    thanks.hidden = false;
+    thanks.focus();
+  }
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    problem.hidden = true;
+    button.disabled = true;
+
+    var website = form.website.value.trim();
+    var payload = new URLSearchParams();
+    payload.set("name", form.name.value.trim());
+    payload.set("email", form.email.value.trim());
+    payload.set("company", form.company.value.trim());
+    payload.set("role", form.role.value.trim());
+    payload.set("q1_commit", form.q1_commit.checked ? "yes" : "no");
+    payload.set("worth_it", form.worth_it.value.trim());
+    payload.set("website", website);
+
+    if (website) {
+      showThanks();
+      return;
+    }
+
+    if (!SIGNUP_ENDPOINT) {
+      console.log(payload.toString());
+      showThanks();
+      return;
+    }
+
+    fetch(SIGNUP_ENDPOINT, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: payload.toString()
+    }).then(function () {
+      showThanks();
+    }, function () {
+      button.disabled = false;
+      problem.hidden = false;
+    });
+  });
+})();
+</script>
+</body>
+</html>
