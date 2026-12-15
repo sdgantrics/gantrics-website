@@ -171,7 +171,7 @@ ul.included li { margin: 0 0 10px; }
 
 /* About */
 .about { display: grid; grid-template-columns: 320px 1fr; gap: 64px; align-items: start; }
-.about img { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-bottom: 8px solid var(--yellow); }
+.about img { width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; border-bottom: 8px solid var(--yellow); }
 .about .caption { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-top: 12px; }
 
 /* Final CTA */
