@@ -15,7 +15,7 @@ Every page loads Plausible.
 
 The nav and footer are the same blocks on `index.html`, `advisory.html`, `score.html`, and `sponsor.html`. `python3 scripts/check-shared.py` fails if they differ. `.github/workflows/check-shared.yml` runs that check.
 
-Preview with `python3 -m http.server 8742 --directory site`. That server does not map extensionless paths, so locally open `/score.html`, `/advisory.html`, and `/sponsor.html`. GitHub Pages serves `/score` and `/advisory`.
+Preview with `python3 -m http.server 8742 --directory site`. That server does not map extensionless paths, so locally open `/score.html`, `/advisory.html`, and `/sponsor.html`. GitHub Pages serves `/score`, `/advisory`, and `/sponsor`.
 
 `.github/workflows/deploy.yml` is two jobs. `build` uploads `site/`. `deploy` is a second job because `actions/deploy-pages` lists artifacts as soon as it starts, and that list is often still empty in the same job as the upload (`actions/deploy-pages#451`).
 
