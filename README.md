@@ -13,7 +13,7 @@ Static site for gantrics.com. No build step. GitHub Pages publishes `site/` on e
 
 Every page loads Plausible.
 
-The nav and footer are the same blocks on `index.html`, `advisory.html`, `score.html`, and `sponsor.html`. `python3 scripts/check-shared.py` fails if they differ. `.github/workflows/check-shared.yml` runs that check.
+The nav and footer are the same blocks on `index.html`, `advisory.html`, `score.html`, and `sponsor.html`, except the `score.html` nav CTA href is `https://calendar.superhuman.com/book/11Uzy5z5d1FE8Wv8FV/jOgtm`. `python3 scripts/check-shared.py` fails if they differ beyond that. `.github/workflows/check-shared.yml` runs that check.
 
 Preview with `python3 -m http.server 8742 --directory site`. That server does not map extensionless paths, so locally open `/score.html`, `/advisory.html`, and `/sponsor.html`. GitHub Pages serves `/score`, `/advisory`, and `/sponsor`.
 
